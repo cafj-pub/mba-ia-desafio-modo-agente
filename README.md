@@ -65,6 +65,7 @@ curl -s -H "X-Api-Key: $KEY" $API/api/partner/tickets/<ticketId>
 | Arquitetura e convenções compartilhadas | [docs/architecture.md](docs/architecture.md) |
 | Protocolo e template de avaliação | [docs/evaluation.md](docs/evaluation.md) |
 | Estado do projeto | [docs/state.json](docs/state.json) |
+| Fluxo do avaliador rodado na `main` (clone limpo, passos 1–18) | [docs/flow-runs/](docs/flow-runs) |
 
 | Feature | Pasta (spec, plano, contrato, relatórios) | PR | Wave |
 |---|---|---|---|

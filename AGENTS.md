@@ -27,6 +27,7 @@ Em worktrees paralelas, use porta e nome de projeto distintos para não colidir:
 | Feature N: relatórios de avaliação | `docs/features/FNN-*/reports/` |
 | Protocolo e template de avaliação | `docs/evaluation.md` |
 | Estado do projeto | `docs/state.json` |
+| Execuções do Fluxo do avaliador na `main` | `docs/flow-runs/` |
 | Código | `src/` (um diretório por domínio) |
 | Testes | `test/` |
 | Seed | `src/seed.ts` (roda em toda subida) |
