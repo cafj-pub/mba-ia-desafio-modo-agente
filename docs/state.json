@@ -38,16 +38,16 @@
       "dir": "docs/features/F02-eventos",
       "status": "done",
       "branch": "feat/F02-eventos",
-      "pr": null,
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/2",
       "latestReport": "docs/features/F02-eventos/reports/eval-01-20261220.md"
     },
     "F03": {
       "name": "Compra na vitrine, gateway e Meus ingressos",
       "dir": "docs/features/F03-compra",
-      "status": "pending",
-      "branch": null,
+      "status": "done",
+      "branch": "feat/F03-compra",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F03-compra/reports/eval-01-20261220.md"
     },
     "F04": {
       "name": "API de parceiros",
