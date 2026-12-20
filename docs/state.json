@@ -30,16 +30,16 @@
       "dir": "docs/features/F01-fundacao",
       "status": "done",
       "branch": "feat/F01-fundacao",
-      "pr": null,
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/1",
       "latestReport": "docs/features/F01-fundacao/reports/eval-01-20261220.md"
     },
     "F02": {
       "name": "Eventos: gestão, publicação e vitrine",
       "dir": "docs/features/F02-eventos",
-      "status": "pending",
-      "branch": null,
+      "status": "done",
+      "branch": "feat/F02-eventos",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F02-eventos/reports/eval-01-20261220.md"
     },
     "F03": {
       "name": "Compra na vitrine, gateway e Meus ingressos",
