@@ -30,7 +30,7 @@ export function buildApp({ db, config, logger = false }: AppDeps): FastifyInstan
   app.register(cookie);
   registerSessions(app, db); // request.user em todas as rotas (inclusive 404)
 
-  app.get('/healthz', async () => ({ ok: true }));
+  app.get('/healthz', { logLevel: 'silent' }, async () => ({ ok: true }));
 
   // ---- Rotas por feature (uma linha por feature) ----
   app.register(authRoutes, deps); // F01: /login, /signup, /logout
