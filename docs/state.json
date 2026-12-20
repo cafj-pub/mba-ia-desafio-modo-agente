@@ -78,7 +78,7 @@
       "dir": "docs/features/F07-painel",
       "status": "done",
       "branch": "feat/F07-painel",
-      "pr": null,
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/7",
       "latestReport": "docs/features/F07-painel/reports/eval-01-20261220.md"
     }
   }
