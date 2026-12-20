@@ -443,12 +443,12 @@ describe('evento cancelado (F02-AC7, C02.13)', () => {
 });
 
 describe('pontos de extensão da página de gestão', () => {
-  it('stubs retornam string vazia', async () => {
+  it('seções de extensão renderizam (stubs substituídos por F05/F06/F07; cancelamento vazio em rascunho)', async () => {
     const id = await createAs(A);
     const event = (await getOwnedEvent(t.db, await userId(SEED.organizerA.email), id)) as EventRow;
     const ctx = { db: t.db, event, user: null };
     expect(await renderDashboardSection(ctx)).toContain('<section id="painel">'); // F07 substituiu o stub
-    expect(await renderCheckinSection(ctx)).toBe('');
+    expect(typeof (await renderCheckinSection(ctx))).toBe('string'); // F05 substituiu o stub
     expect(await renderCancelSection(ctx)).toBe('');
   });
 

@@ -46,40 +46,40 @@
       "dir": "docs/features/F03-compra",
       "status": "done",
       "branch": "feat/F03-compra",
-      "pr": null,
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/3",
       "latestReport": "docs/features/F03-compra/reports/eval-01-20261220.md"
     },
     "F04": {
       "name": "API de parceiros",
       "dir": "docs/features/F04-api-parceiros",
-      "status": "pending",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F04-api-parceiros",
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/5",
+      "latestReport": "docs/features/F04-api-parceiros/reports/eval-01-20261220.md"
     },
     "F05": {
       "name": "Check-in",
       "dir": "docs/features/F05-checkin",
-      "status": "pending",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F05-checkin",
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/6",
+      "latestReport": "docs/features/F05-checkin/reports/eval-01-20261220.md"
     },
     "F06": {
       "name": "Cancelamento de evento",
       "dir": "docs/features/F06-cancelamento",
-      "status": "pending",
-      "branch": null,
-      "pr": null,
-      "latestReport": null
+      "status": "done",
+      "branch": "feat/F06-cancelamento",
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/4",
+      "latestReport": "docs/features/F06-cancelamento/reports/eval-01-20261220.md"
     },
     "F07": {
       "name": "Painel do evento",
       "dir": "docs/features/F07-painel",
-      "status": "pending",
-      "branch": null,
+      "status": "done",
+      "branch": "feat/F07-painel",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F07-painel/reports/eval-01-20261220.md"
     }
   }
 }
