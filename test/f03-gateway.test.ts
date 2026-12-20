@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isValidCardNumber, normalizeCardNumber, simulateGateway } from '../src/purchases/gateway.js';
+import { isValidCardNumber, simulateGateway } from '../src/purchases/gateway.js';
 
 const card = (suffix: string) => `400000000000${suffix}`;
 
@@ -51,6 +51,6 @@ describe('F03 gateway simulado (R08)', () => {
     expect(isValidCardNumber('40000000000000011')).toBe(false);
     expect(isValidCardNumber('400000000000000a')).toBe(false);
     expect(isValidCardNumber(undefined)).toBe(false);
-    expect(normalizeCardNumber(' 4000 0000 0000 0001 ')).toBe('4000000000000001');
+    expect(isValidCardNumber('4000 0000 0000 0001')).toBe(false);
   });
 });

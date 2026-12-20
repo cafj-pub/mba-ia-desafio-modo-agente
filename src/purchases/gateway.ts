@@ -20,11 +20,6 @@ export function isValidCardNumber(cardNumber: unknown): cardNumber is string {
   return typeof cardNumber === 'string' && /^\d{16}$/.test(cardNumber);
 }
 
-/** Normaliza a entrada do formulário/API: remove espaços (inclusive entre grupos de dígitos). */
-export function normalizeCardNumber(cardNumber: unknown): string {
-  return typeof cardNumber === 'string' ? cardNumber.replace(/\s+/g, '') : '';
-}
-
 /** Decisão do gateway para o cartão. `scale` multiplica o atraso (padrão 1; testes 0.01). */
 export function simulateGateway(cardNumber: string, scale = 1, rand: () => number = Math.random): GatewayDecision {
   const suffix = cardNumber.slice(-4);
