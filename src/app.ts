@@ -6,7 +6,8 @@ import type { Db } from './db/pool.js';
 import { authRoutes } from './auth/routes.js';
 import { registerSessions } from './auth/session.js';
 import { html, layout } from './lib/html.js';
-import { placeholderRoutes } from './placeholders.js';
+import { eventRoutes } from './events/routes.js';
+import { showcaseRoutes } from './events/showcase.js';
 
 /** Dependências injetadas em buildApp e repassadas a cada plugin de rotas de feature. */
 export type AppDeps = {
@@ -34,7 +35,8 @@ export function buildApp({ db, config, logger = false }: AppDeps): FastifyInstan
 
   // ---- Rotas por feature (uma linha por feature) ----
   app.register(authRoutes, deps); // F01: /login, /signup, /logout
-  app.register(placeholderRoutes, deps); // F01: placeholders de / e /org/events (F02 substitui)
+  app.register(eventRoutes, deps); // F02: /org/events, /org/events/new, /org/events/:id{,/edit,/publish}
+  app.register(showcaseRoutes, deps); // F02: vitrine /
 
   app.setNotFoundHandler(async (request, reply) => {
     return reply
