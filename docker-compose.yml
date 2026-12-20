@@ -1,0 +1,69 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build:
+      context: .
+      target: runtime
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    environment:
+      PORT: "3000"
+      DATABASE_URL: postgres://catraca:catraca@db:5432/catraca
+      PARTNER_API_KEY: ${PARTNER_API_KEY:-catraca-parceiro-dev}
+      GATEWAY_DELAY_SCALE: "1"
+      WORKER_POLL_MS: "250"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/healthz || exit 1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  # Perfil "gates": Postgres efêmero (tmpfs) + container que roda typecheck e testes.
+  db-test:
+    profiles: ["gates"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: catraca
+      POSTGRES_PASSWORD: catraca
+      POSTGRES_DB: catraca_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U catraca -d catraca_test"]
+      interval: 1s
+      timeout: 3s
+      retries: 60
+
+  gates:
+    profiles: ["gates"]
+    build:
+      context: .
+      target: test
+    environment:
+      DATABASE_URL: postgres://catraca:catraca@db-test:5432/catraca_test
+      PARTNER_API_KEY: catraca-parceiro-dev
+      GATEWAY_DELAY_SCALE: "0.01"
+      WORKER_POLL_MS: "20"
+    depends_on:
+      db-test:
+        condition: service_healthy
+
+volumes:
+  dbdata:
