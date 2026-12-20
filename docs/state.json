@@ -1,0 +1,20 @@
+{
+  "project": "catraca",
+  "updatedAt": "2026-12-20",
+  "statusLegend": ["pending", "in_progress", "in_review", "done"],
+  "waves": {
+    "W1": ["F01"],
+    "W2": ["F02"],
+    "W3": ["F03"],
+    "W4": ["F04", "F05", "F06", "F07"]
+  },
+  "features": {
+    "F01": { "name": "Fundação: harness, contas e acesso", "dir": "docs/features/F01-fundacao", "status": "pending", "branch": null, "pr": null, "latestReport": null },
+    "F02": { "name": "Eventos: gestão, publicação e vitrine", "dir": "docs/features/F02-eventos", "status": "pending", "branch": null, "pr": null, "latestReport": null },
+    "F03": { "name": "Compra na vitrine, gateway e Meus ingressos", "dir": "docs/features/F03-compra", "status": "pending", "branch": null, "pr": null, "latestReport": null },
+    "F04": { "name": "API de parceiros", "dir": "docs/features/F04-api-parceiros", "status": "pending", "branch": null, "pr": null, "latestReport": null },
+    "F05": { "name": "Check-in", "dir": "docs/features/F05-checkin", "status": "pending", "branch": null, "pr": null, "latestReport": null },
+    "F06": { "name": "Cancelamento de evento", "dir": "docs/features/F06-cancelamento", "status": "pending", "branch": null, "pr": null, "latestReport": null },
+    "F07": { "name": "Painel do evento", "dir": "docs/features/F07-painel", "status": "pending", "branch": null, "pr": null, "latestReport": null }
+  }
+}
