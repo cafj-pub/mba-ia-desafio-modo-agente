@@ -3,6 +3,10 @@ import formbody from '@fastify/formbody';
 import cookie from '@fastify/cookie';
 import type { Config } from './config.js';
 import type { Db } from './db/pool.js';
+import { authRoutes } from './auth/routes.js';
+import { registerSessions } from './auth/session.js';
+import { html, layout } from './lib/html.js';
+import { placeholderRoutes } from './placeholders.js';
 
 /** Dependências injetadas em buildApp e repassadas a cada plugin de rotas de feature. */
 export type AppDeps = {
@@ -24,11 +28,20 @@ export function buildApp({ db, config, logger = false }: AppDeps): FastifyInstan
 
   app.register(formbody);
   app.register(cookie);
+  registerSessions(app, db); // request.user em todas as rotas (inclusive 404)
 
   app.get('/healthz', async () => ({ ok: true }));
 
   // ---- Rotas por feature (uma linha por feature) ----
-  void deps;
+  app.register(authRoutes, deps); // F01: /login, /signup, /logout
+  app.register(placeholderRoutes, deps); // F01: placeholders de / e /org/events (F02 substitui)
+
+  app.setNotFoundHandler(async (request, reply) => {
+    return reply
+      .code(404)
+      .type('text/html; charset=utf-8')
+      .send(layout({ title: 'Não encontrado', body: html`<h1>Página não encontrada</h1>`, user: request.user }));
+  });
 
   return app;
 }
