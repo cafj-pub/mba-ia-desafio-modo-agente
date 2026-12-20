@@ -52,10 +52,10 @@
     "F04": {
       "name": "API de parceiros",
       "dir": "docs/features/F04-api-parceiros",
-      "status": "pending",
-      "branch": null,
+      "status": "done",
+      "branch": "feat/F04-api-parceiros",
       "pr": null,
-      "latestReport": null
+      "latestReport": "docs/features/F04-api-parceiros/reports/eval-01-20261220.md"
     },
     "F05": {
       "name": "Check-in",
@@ -70,7 +70,7 @@
       "dir": "docs/features/F06-cancelamento",
       "status": "done",
       "branch": "feat/F06-cancelamento",
-      "pr": null,
+      "pr": "https://github.com/cafj-pub/mba-ia-desafio-modo-agente/pull/4",
       "latestReport": "docs/features/F06-cancelamento/reports/eval-01-20261220.md"
     },
     "F07": {
