@@ -9,6 +9,7 @@ import { html, layout } from './lib/html.js';
 import { eventRoutes } from './events/routes.js';
 import { showcaseRoutes } from './events/showcase.js';
 import { purchaseRoutes } from './purchases/routes.js';
+import { cancellationRoutes } from './cancellation/routes.js';
 
 /** Dependências injetadas em buildApp e repassadas a cada plugin de rotas de feature. */
 export type AppDeps = {
@@ -39,6 +40,7 @@ export function buildApp({ db, config, logger = false }: AppDeps): FastifyInstan
   app.register(eventRoutes, deps); // F02: /org/events, /org/events/new, /org/events/:id{,/edit,/publish}
   app.register(showcaseRoutes, deps); // F02: vitrine /
   app.register(purchaseRoutes, deps); // F03: /events/:id, /events/:id/purchase, /my/tickets
+  app.register(cancellationRoutes, deps); // F06: /org/events/:id/cancel
 
   app.setNotFoundHandler(async (request, reply) => {
     return reply
