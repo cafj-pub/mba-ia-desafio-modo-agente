@@ -2,6 +2,7 @@ import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 import { migrate } from './db/migrate.js';
 import { createPool } from './db/pool.js';
+import { runSeed } from './seed.js';
 
 async function main(): Promise<void> {
   const config = loadConfig();
@@ -9,6 +10,8 @@ async function main(): Promise<void> {
 
   const applied = await migrate(db);
   if (applied.length) console.log(`Migrações aplicadas: ${applied.join(', ')}`);
+  await runSeed(db);
+  console.log('Seed aplicada.');
 
   const app = buildApp({ db, config, logger: true });
 
