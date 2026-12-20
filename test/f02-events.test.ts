@@ -448,7 +448,7 @@ describe('pontos de extensão da página de gestão', () => {
     const event = (await getOwnedEvent(t.db, await userId(SEED.organizerA.email), id)) as EventRow;
     const ctx = { db: t.db, event, user: null };
     expect(await renderDashboardSection(ctx)).toBe('');
-    expect(await renderCheckinSection(ctx)).toBe('');
+    expect(typeof (await renderCheckinSection(ctx))).toBe('string'); // F05 substituiu o stub
     expect(await renderCancelSection(ctx)).toBe('');
   });
 
