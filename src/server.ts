@@ -2,6 +2,7 @@ import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 import { migrate } from './db/migrate.js';
 import { createPool } from './db/pool.js';
+import { startGatewayWorker } from './purchases/worker.js';
 import { runSeed } from './seed.js';
 
 async function main(): Promise<void> {
@@ -14,6 +15,11 @@ async function main(): Promise<void> {
   console.log('Seed aplicada.');
 
   const app = buildApp({ db, config, logger: true });
+  // F03: aplica as respostas do gateway simulado persistidas em payment_attempts.
+  const worker = startGatewayWorker(db, {
+    pollMs: config.workerPollMs,
+    onError: (err) => app.log.error({ err }, 'erro no worker do gateway'),
+  });
 
   let closing = false;
   const shutdown = async (signal: string) => {
@@ -21,6 +27,7 @@ async function main(): Promise<void> {
     closing = true;
     app.log.info(`${signal} recebido, encerrando`);
     try {
+      await worker.stop();
       await app.close();
       await db.end();
     } finally {
