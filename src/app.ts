@@ -10,6 +10,8 @@ import { eventRoutes } from './events/routes.js';
 import { showcaseRoutes } from './events/showcase.js';
 import { purchaseRoutes } from './purchases/routes.js';
 import { checkinRoutes } from './checkin/routes.js';
+import { partnerRoutes } from './partner/routes.js';
+import { cancellationRoutes } from './cancellation/routes.js';
 
 /** Dependências injetadas em buildApp e repassadas a cada plugin de rotas de feature. */
 export type AppDeps = {
@@ -41,6 +43,8 @@ export function buildApp({ db, config, logger = false }: AppDeps): FastifyInstan
   app.register(showcaseRoutes, deps); // F02: vitrine /
   app.register(purchaseRoutes, deps); // F03: /events/:id, /events/:id/purchase, /my/tickets
   app.register(checkinRoutes, deps); // F05: POST /org/events/:id/checkin
+  app.register(partnerRoutes, { ...deps, prefix: '/api/partner' }); // F04: API JSON de parceiros (X-Api-Key)
+  app.register(cancellationRoutes, deps); // F06: /org/events/:id/cancel
 
   app.setNotFoundHandler(async (request, reply) => {
     return reply
